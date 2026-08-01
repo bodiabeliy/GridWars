@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Площа — онлайн гра</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600&display=swap');
+:root {
+  --bg:#0f0e17; --surface:#1a1928; --surface2:#21203a; --border:#2e2c45;
+  --p1:#e94560; --p2:#00c2a8; --neutral:#a8a4c8;
+  --white:#f0eeff; --accent:#7c5cbf;
+  --mine:#ff4d4d; --block:#ffd700;
+  --green:#34d399; --orange:#fb923c;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 10px 40px;}
+
+/* ─── HEADER ─── */
+header{text-align:center;margin-bottom:22px;}
+header h1{font-family:'Unbounded',sans-serif;font-size:clamp(1.4rem,4vw,2rem);font-weight:900;background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+header p{color:var(--neutral);font-size:.78rem;margin-top:4px;}
+
+/* ─── SCREENS ─── */
+.screen{width:100%;max-width:480px;display:none;flex-direction:column;gap:16px;}
+.screen.active{display:flex;}
+#game-screen{max-width:1000px;}
+
+/* ─── CARD ─── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 20px;}
+.card-title{font-family:'Unbounded',sans-serif;font-size:.8rem;color:var(--neutral);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;}
+
+/* ─── BUTTONS ─── */
+.btn{font-family:'Unbounded',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.04em;border:none;border-radius:10px;cursor:pointer;padding:11px 18px;transition:opacity .15s,transform .1s;white-space:nowrap;}
+.btn:hover{opacity:.85;}
+.btn:active{transform:scale(.96);}
+.btn:disabled{opacity:.3;cursor:not-allowed;}
+.btn-primary{background:linear-gradient(135deg,var(--p1),var(--accent));color:#fff;}
+.btn-green{background:linear-gradient(135deg,#059669,var(--green));color:#fff;}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--neutral);}
+.btn-outline:hover{border-color:var(--neutral);color:var(--white);}
+.btn-roll{background:linear-gradient(135deg,#7c5cbf,#00c2a8);color:#fff;}
+.btn-place{background:linear-gradient(135deg,var(--p1),#ff8c42);color:#fff;}
+.btn-skip{background:transparent;border:1px solid var(--border);color:var(--neutral);}
+.btn-sm{padding:8px 12px;font-size:.68rem;}
+.btn-full{width:100%;}
+
+/* ─── INPUTS ─── */
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:.78rem;color:var(--neutral);}
+input[type="text"],input[type="number"]{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--white);font-family:'Inter',sans-serif;font-size:.88rem;padding:9px 12px;outline:none;transition:border-color .2s;width:100%;}
+input:focus{border-color:var(--accent);}
+.input-row{display:flex;gap:10px;align-items:center;}
+.input-row input[type="number"]{width:80px;flex-shrink:0;}
+
+/* ─── MODE TABS ─── */
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:10px;padding:4px;}
+.tab{flex:1;padding:9px;border-radius:8px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;color:var(--neutral);background:transparent;transition:.2s;}
+.tab.active{background:var(--surface2);color:var(--white);}
+
+/* ─── TOGGLE ─── */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);margin-top:4px;}
+.toggle-row label{font-size:.82rem;}
+.toggle{position:relative;width:42px;height:24px;}
+.toggle input{opacity:0;width:0;height:0;}
+.slider{position:absolute;inset:0;background:var(--border);border-radius:24px;transition:.3s;cursor:pointer;}
+.slider:before{content:'';position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+input:checked+.slider{background:var(--accent);}
+input:checked+.slider:before{transform:translateX(18px);}
+
+/* ─── LOBBY ─── */
+.invite-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.invite-code{font-family:'Unbounded',sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:.15em;color:var(--p2);}
+.invite-hint{font-size:.72rem;color:var(--neutral);margin-top:4px;}
+.players-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.player-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:8px;}
+.color-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.player-name{font-size:.85rem;font-weight:600;}
+.badge{font-size:.65rem;padding:2px 7px;border-radius:20px;background:var(--surface2);color:var(--neutral);margin-left:auto;}
+.badge.host{color:var(--orange);}
+.badge.bot{color:var(--p2);}
+
+/* ─── SCOREBOARD ─── */
+.game-top{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:flex-start;}
+.scoreboard{display:flex;gap:8px;flex-wrap:wrap;flex:1;}
+.score-card{background:var(--surface);border:2px solid var(--border);border-radius:11px;padding:8px 12px;min-width:100px;transition:border-color .3s;}
+.sc-name{font-size:.7rem;font-weight:600;color:var(--neutral);display:flex;align-items:center;gap:5px;}
+.sc-score{font-family:'Unbounded',sans-serif;font-size:1.3rem;font-weight:900;margin-top:2px;}
+.sc-history{font-size:.65rem;color:var(--neutral);margin-top:2px;}
+.round-box{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:8px 13px;text-align:right;white-space:nowrap;}
+.round-box .rl{font-size:.68rem;color:var(--neutral);}
+.round-box .rv{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:700;}
+
+/* ─── ACTION PANEL ─── */
+.action-panel{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:11px 15px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:11px;align-items:center;}
+.turn-label{font-size:.72rem;color:var(--neutral);}
+.turn-player{font-family:'Unbounded',sans-serif;font-size:.9rem;font-weight:700;}
+.dice-area{display:flex;gap:8px;}
+.die{width:44px;height:44px;background:var(--bg);border:2px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:1.3rem;font-weight:900;transition:border-color .3s;}
+.die.rolling{animation:diceRoll .4s ease-out;}
+@keyframes diceRoll{0%{transform:rotate(0)scale(1)}25%{transform:rotate(-15deg)scale(1.1)}50%{transform:rotate(10deg)scale(.95)}75%{transform:rotate(-5deg)scale(1.05)}100%{transform:rotate(0)scale(1)}}
+.rect-hint{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--neutral);margin-left:auto;}
+.rect-val{font-family:'Unbounded',sans-serif;font-size:.85rem;color:var(--white);}
+.action-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.status-msg{font-size:.76rem;color:var(--neutral);padding:3px 0;min-height:19px;}
+.status-msg.ok{color:var(--green);}
+.status-msg.bad{color:var(--mine);}
+.status-msg.warn{color:var(--orange);}
+
+/* ─── GRID ─── */
+.grid-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:7px;touch-action:none;}
+#grid-canvas{display:block;image-rendering:pixelated;}
+
+/* ─── WAITING OVERLAY ─── */
+.waiting-overlay{position:absolute;inset:0;background:rgba(15,14,23,.85);display:flex;align-items:center;justify-content:center;border-radius:13px;z-index:10;}
+.waiting-text{font-family:'Unbounded',sans-serif;font-size:.85rem;color:var(--neutral);animation:pulse 1.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ─── TOAST ─── */
+#bonus-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.6);background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:20px 30px;text-align:center;z-index:200;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+#bonus-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+#bt-icon{font-size:2.2rem;display:block;margin-bottom:6px;}
+#bt-title{font-family:'Unbounded',sans-serif;font-size:.95rem;font-weight:900;margin-bottom:3px;}
+#bt-desc{font-size:.76rem;color:var(--neutral);}
+
+/* ─── END ─── */
+#end-screen{max-width:420px;}
+.end-trophy{font-size:2.6rem;text-align:center;}
+.end-title{font-family:'Unbounded',sans-serif;font-size:clamp(1.2rem,3vw,1.7rem);font-weight:900;text-align:center;}
+.results-list{display:flex;flex-direction:column;gap:8px;}
+.result-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;}
+.result-row.winner{border-color:gold;}
+.rr-name{font-weight:600;display:flex;align-items:center;gap:7px;font-size:.88rem;}
+.rr-detail{font-size:.67rem;color:var(--neutral);margin-top:2px;}
+.rr-score{font-family:'Unbounded',sans-serif;font-weight:900;font-size:1.05rem;}
+
+/* ─── CONNECTION STATUS ─── */
+.conn-bar{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--neutral);margin-bottom:8px;}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+.conn-dot.off{background:var(--mine);}
+
+/* ─── DIVIDER ─── */
+.divider{display:flex;align-items:center;gap:10px;color:var(--neutral);font-size:.72rem;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GridWars</h1>
+  <!-- <p>Стратегічна гра захоплення території</p> -->
+</header>
+
+<!-- ─── MAIN MENU ─── -->
+<div id="menu-screen" class="screen active">
+  <div class="card">
+    <div class="card-title">Режим гри</div>
+    <div class="tabs" style="margin-bottom:16px;">
+      <button class="tab active" onclick="setMenuTab('multi')">👥 Мультиплеєр</button>
+      <button class="tab" onclick="setMenuTab('bot')">🤖 З ботом</button>
+    </div>
+
+    <!-- MULTIPLAYER TAB -->
+    <div id="tab-multi">
+      <div class="field" style="margin-bottom:12px;">
+        <label>Твоє ім'я</label>
+        <input type="text" id="mp-name" placeholder="Введи ім'я" maxlength="20" value="Гравець 1">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="showCreate()" style="margin-bottom:10px;">✚ Створити кімнату</button>
+      <div class="divider">або</div>
+      <div class="input-row" style="margin-top:10px;">
+        <input type="text" id="join-code" placeholder="Код кімнати" maxlength="6" style="text-transform:uppercase;letter-spacing:.1em;font-family:'Unbounded',sans-serif;">
+        <button class="btn btn-outline btn-sm" onclick="joinRoom()">Приєднатись</button>
+      </div>
+    </div>
+
+    <!-- BOT TAB -->
+    <div id="tab-bot" style="display:none;">
+      <div class="field" style="margin-bottom:12px;">
+        <label>Твоє ім'я</label>
+        <input type="text" id="bot-name" placeholder="Введи ім'я" maxlength="20" value="Гравець 1">
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Кількість раундів</label>
+        <input type="number" id="bot-rounds" value="10" min="3" max="30" style="width:90px;">
+      </div>
+      <button class="btn btn-green btn-full" onclick="startBotGame()">▶ Грати з комп'ютером</button>
+    </div>
+  </div>
+  <div id="menu-error" style="font-size:.78rem;color:var(--mine);text-align:center;min-height:18px;"></div>
+</div>
+
+<!-- ─── CREATE ROOM ─── -->
+<div id="create-screen" class="screen">
+  <div class="card">
+    <div class="card-title">Нова кімната</div>
+    <div class="field" style="margin-bottom:12px;">
+      <label>Твоє ім'я</label>
+      <input type="text" id="cr-name" maxlength="20">
+    </div>
+    <div class="field" style="margin-bottom:12px;">
+      <label>Кількість раундів</label>
+      <input type="number" id="cr-rounds" value="10" min="3" max="30" style="width:90px;">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="createRoom()">Створити</button>
+      <button class="btn btn-outline" onclick="showScreen('menu-screen')">Назад</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── LOBBY ─── -->
+<div id="lobby-screen" class="screen">
+  <div class="card">
+    <div class="card-title">Ігрова кімната</div>
+    <div class="invite-box">
+      <div>
+        <div class="invite-code" id="lobby-code">———</div>
+        <div class="invite-hint">Код запрошення — поділись з друзями</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="copyCode()">📋 Копіювати</button>
+    </div>
+    <div style="margin-top:14px;">
+      <div style="font-size:.75rem;color:var(--neutral);margin-bottom:8px;">Гравці в кімнаті</div>
+      <div class="players-list" id="lobby-players"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button class="btn btn-green" id="btn-start-lobby" style="flex:1;" onclick="sendStartGame()">▶ Почати гру</button>
+      <button class="btn btn-outline" onclick="leaveRoom()">Вийти</button>
+    </div>
+    <div id="lobby-hint" style="font-size:.72rem;color:var(--neutral);margin-top:8px;text-align:center;">Очікуємо гравців…</div>
+  </div>
+</div>
+
+<!-- ─── GAME ─── -->
+<div id="game-screen" class="screen">
+  <div class="conn-bar"><div class="conn-dot" id="conn-dot"></div><span id="conn-label">Підключено</span></div>
+
+  <div class="game-top">
+    <div class="scoreboard" id="scoreboard"></div>
+    <div class="round-box">
+      <div class="rl">Раунд</div>
+      <div class="rv" id="round-display">1/10</div>
+    </div>
+  </div>
+
+  <div class="action-panel" style="position:relative;">
+    <div>
+      <div class="turn-label">Хід гравця</div>
+      <div class="turn-player" id="turn-player-name">—</div>
+    </div>
+    <div class="dice-area">
+      <div class="die" id="die1">?</div>
+      <div class="die" id="die2">?</div>
+    </div>
+    <div class="rect-hint" id="rect-hint" style="display:none">
+      <span style="font-size:.75rem;color:var(--neutral);">Прямокутник:</span>
+      <span class="rect-val" id="rect-label">—</span>
+      <span style="color:var(--border);">·</span>
+      <span style="font-size:.75rem;color:var(--neutral);">Очки:</span>
+      <span class="rect-val" id="pts-label">—</span>
+    </div>
+    <div class="action-btns">
+      <button class="btn btn-roll"    id="btn-roll"   onclick="sendRoll()">🎲 Кинути</button>
+      <button class="btn btn-outline btn-sm" id="btn-orient" onclick="toggleOrient()" style="display:none;">↕ Повернути</button>
+      <button class="btn btn-place"   id="btn-place"  onclick="sendPlace()" disabled style="display:none;">✔ Поставити</button>
+      <button class="btn btn-skip"    id="btn-skip"   onclick="sendSkip()" style="display:none;">✖ Пропустити</button>
+    </div>
+    <div class="waiting-overlay" id="waiting-overlay" style="display:none;">
+      <div class="waiting-text" id="waiting-text">Очікуємо хід…</div>
+    </div>
+  </div>
+
+  <div class="status-msg" id="status-msg">Підключення…</div>
+  <div class="grid-wrap"><canvas id="grid-canvas"></canvas></div>
+</div>
+
+<!-- ─── END ─── -->
+<div id="end-screen" class="screen">
+  <div class="end-trophy">🏆</div>
+  <div class="end-title" id="end-title">Переможець!</div>
+  <div class="results-list" id="results-list"></div>
+  <button class="btn btn-primary btn-full" onclick="showScreen('menu-screen')">🔄 Нова гра</button>
+</div>
+
+<!-- TOAST -->
+<div id="bonus-toast">
+  <span id="bt-icon">💣</span>
+  <div id="bt-title">Міна!</div>
+  <div id="bt-desc">—</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════
+const PLAYER_COLORS = ['#e94560','#00c2a8','#f5a623','#a78bfa','#34d399','#fb923c'];
+const CELL = 22, GAP = 1;
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let ws = null;
+let myPlayerId = null;
+let myPlayerIdx = null;
+let roomCode = null;
+let isHost = false;
+let GS = null;          // game state from server
+let localPlayers = [];  // [{name,colorIdx,isBot}]
+let canvas, ctx;
+let orient = 'h';
+let preview = null;
+let menuTab = 'multi';
+let toastTimer = null;
+
+// ═══════════════════════════════════════════════════════
+// WEBSOCKET
+// ═══════════════════════════════════════════════════════
+function connect(onOpen) {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}`);
+  ws.onopen = () => { setConnStatus(true); if (onOpen) onOpen(); };
+  ws.onclose = () => setConnStatus(false);
+  ws.onerror = () => setConnStatus(false);
+  ws.onmessage = e => handleMsg(JSON.parse(e.data));
+}
+
+function send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+
+function setConnStatus(ok) {
+  const dot = document.getElementById('conn-dot');
+  const lbl = document.getElementById('conn-label');
+  if (!dot) return;
+  dot.className = 'conn-dot' + (ok ? '' : ' off');
+  lbl.textContent = ok ? 'Підключено' : 'Відключено';
+}
+
+// ═══════════════════════════════════════════════════════
+// SCREEN NAV
+// ═══════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function setMenuTab(tab) {
+  menuTab = tab;
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', (i===0&&tab==='multi')||(i===1&&tab==='bot')));
+  document.getElementById('tab-multi').style.display = tab==='multi'?'':'none';
+  document.getElementById('tab-bot').style.display   = tab==='bot' ?'':'none';
+}
+
+function showCreate() {
+  document.getElementById('cr-name').value = document.getElementById('mp-name').value || 'Гравець 1';
+  showScreen('create-screen');
+}
+
+function menuError(msg) { document.getElementById('menu-error').textContent = msg; setTimeout(()=>document.getElementById('menu-error').textContent='',3000); }
+
+// ═══════════════════════════════════════════════════════
+// MULTIPLAYER ACTIONS
+// ═══════════════════════════════════════════════════════
+function createRoom() {
+  const name   = document.getElementById('cr-name').value.trim() || 'Гравець 1';
+  const rounds = +document.getElementById('cr-rounds').value || 10;
+  connect(() => send({ type:'create_room', name, rounds, withBot:false }));
+}
+
+function joinRoom() {
+  const code = document.getElementById('join-code').value.trim().toUpperCase();
+  const name = document.getElementById('mp-name').value.trim() || 'Гравець 2';
+  if (!code) { menuError('Введи код кімнати'); return; }
+  connect(() => send({ type:'join_room', code, name }));
+}
+
+function sendStartGame() { send({ type:'start_game' }); }
+function sendRoll()      { send({ type:'roll_dice' }); }
+function sendSkip()      { send({ type:'skip_turn' }); }
+
+function sendPlace() {
+  if (!preview || !preview.valid) { setStatus('Обери місце на полі','warn'); return; }
+  send({ type:'place', r:preview.r, c:preview.c, w:preview.w, h:preview.h });
+}
+
+function leaveRoom() {
+  if (ws) ws.close();
+  showScreen('menu-screen');
+}
+
+function copyCode() {
+  navigator.clipboard.writeText(roomCode).then(()=>showToast('📋','Скопійовано!',roomCode));
+}
+
+// ═══════════════════════════════════════════════════════
+// BOT GAME (direct connect, server handles bot)
+// ═══════════════════════════════════════════════════════
+function startBotGame() {
+  const name   = document.getElementById('bot-name').value.trim() || 'Гравець 1';
+  const rounds = +document.getElementById('bot-rounds').value || 10;
+  connect(() => send({ type:'create_room', name, rounds, withBot:true, botName:'Комп\'ютер 🤖' }));
+}
+
+// ═══════════════════════════════════════════════════════
+// MESSAGE HANDLER
+// ═══════════════════════════════════════════════════════
+function handleMsg(msg) {
+  switch (msg.type) {
+
+    case 'room_created':
+      myPlayerId = msg.playerId;
+      roomCode   = msg.code;
+      isHost     = true;
+      showScreen('lobby-screen');
+      document.getElementById('lobby-code').textContent = msg.code;
+      break;
+
+    case 'room_joined':
+      myPlayerId = msg.playerId;
+      roomCode   = msg.code;
+      isHost     = false;
+      showScreen('lobby-screen');
+      document.getElementById('lobby-code').textContent = msg.code;
+      break;
+
+    case 'lobby_update':
+      localPlayers = msg.players;
+      renderLobby(msg);
+      // If bot game — auto-start when bot is in the room (host only)
+      if (isHost && msg.players.some(p=>p.isBot)) {
+        setTimeout(()=>send({type:'start_game'}), 600);
+      }
+      break;
+
+    case 'game_started':
+      GS = msg.gameState;
+      localPlayers = GS.players;
+      myPlayerIdx  = GS.players.findIndex(p => p.id === myPlayerId);
+      showScreen('game-screen');
+      initCanvas();
+      applyGameState(GS);
+      break;
+
+    case 'dice_rolled':
+      GS = msg.gameState || GS;
+      if (GS) GS.dice = msg.dice;
+      animateDice(msg.dice);
+      document.getElementById('rect-hint').style.display = 'flex';
+      updateRectLabel(msg.dice);
+      // If it's MY turn after rolling
+      if (msg.player === myPlayerIdx) {
+        showMyPlaceControls();
+      }
+      if (GS) applyGameState(GS, false);
+      break;
+
+    case 'placed':
+      GS = msg.gameState;
+      applyGameState(GS);
+      if (msg.result && msg.result.event) handleBonusEvent(msg.result.event, msg.player);
+      break;
+
+    case 'skipped':
+      GS = msg.gameState || GS;
+      setStatus(`${localPlayers[msg.player]?.name || 'Гравець'} пропустив хід`, 'warn');
+      if (GS) applyGameState(GS);
+      break;
+
+    case 'turn_start':
+      GS = msg.gameState;
+      applyGameState(GS);
+      break;
+
+    case 'game_over':
+      GS = msg.gameState;
+      drawFullGrid(GS);
+      setTimeout(()=>showEndScreen(GS), 800);
+      break;
+
+    case 'player_disconnected':
+      setStatus('Гравець відключився','warn');
+      break;
+
+    case 'error':
+      menuError(msg.message);
+      setStatus(msg.message,'bad');
+      break;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// LOBBY RENDER
+// ═══════════════════════════════════════════════════════
+function renderLobby(msg) {
+  const list = document.getElementById('lobby-players');
+  list.innerHTML = '';
+  msg.players.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'player-item';
+    const badge = i === 0
+      ? `<span class="badge host">Хост</span>`
+      : p.isBot ? `<span class="badge bot">🤖 Бот</span>` : `<span class="badge">Гравець</span>`;
+    div.innerHTML = `
+      <div class="color-dot" style="background:${PLAYER_COLORS[p.colorIdx]}"></div>
+      <span class="player-name">${p.name}</span>
+      ${badge}`;
+    list.appendChild(div);
+  });
+  const hint = document.getElementById('lobby-hint');
+  const btnStart = document.getElementById('btn-start-lobby');
+  if (msg.players.some(p=>p.isBot)) {
+    hint.textContent = 'Готово до гри з ботом';
+    btnStart.style.display = 'none';
+  } else {
+    hint.textContent = msg.players.length < 2 ? 'Потрібно ще хоча б 1 гравець' : `Гравців: ${msg.players.length} — можна починати!`;
+    btnStart.style.display = isHost ? '' : 'none';
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// CANVAS
+// ═══════════════════════════════════════════════════════
+function initCanvas() {
+  canvas = document.getElementById('grid-canvas');
+  ctx    = canvas.getContext('2d');
+  const px = GS.side * CELL + (GS.side - 1) * GAP;
+  canvas.width = canvas.height = px;
+  canvas.addEventListener('mousemove', onMouseMove);
+  canvas.addEventListener('mouseleave', ()=>{ preview=null; drawFullGrid(GS); });
+  canvas.addEventListener('click', onCanvasClick);
+  canvas.addEventListener('touchmove', onTouch, {passive:false});
+  canvas.addEventListener('touchend',  onTouchEnd, {passive:false});
+}
+
+function cellXY(r,c){ return {x:c*(CELL+GAP), y:r*(CELL+GAP)}; }
+function xyToRC(mx,my){ return {r:Math.floor(my/(CELL+GAP)), c:Math.floor(mx/(CELL+GAP))}; }
+
+function drawFullGrid(gs) {
+  if (!canvas || !gs) return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for (let r=0;r<gs.side;r++) {
+    for (let c=0;c<gs.side;c++) {
+      const idx   = r*gs.side+c;
+      const owner = gs.grid[idx];
+      const {x,y} = cellXY(r,c);
+      if (owner>=0) {
+        ctx.fillStyle = PLAYER_COLORS[owner];
+        ctx.fillRect(x,y,CELL,CELL);
+        ctx.fillStyle = 'rgba(0,0,0,.16)';
+        ctx.fillRect(x,y+CELL-2,CELL,2);
+        ctx.fillRect(x+CELL-2,y,2,CELL);
+      } else {
+        ctx.fillStyle = '#1a1928';
+        ctx.fillRect(x,y,CELL,CELL);
+        ctx.strokeStyle='#2e2c45'; ctx.lineWidth=.5;
+        ctx.strokeRect(x+.25,y+.25,CELL-.5,CELL-.5);
+      }
+    }
+  }
+  if (preview && isMyTurn()) drawPreview();
+}
+
+function drawPreview() {
+  if (!preview) return;
+  const {r,c,w,h,valid} = preview;
+  for (let dr=0;dr<h;dr++) for (let dc=0;dc<w;dc++) {
+    const pr=r+dr,pc=c+dc;
+    if (pr<0||pr>=GS.side||pc<0||pc>=GS.side) continue;
+    const {x,y}=cellXY(pr,pc);
+    ctx.fillStyle=valid?hexA(PLAYER_COLORS[myPlayerIdx],.52):'rgba(255,60,60,.3)';
+    ctx.fillRect(x,y,CELL,CELL);
+    ctx.strokeStyle=valid?PLAYER_COLORS[myPlayerIdx]:'#f44';
+    ctx.lineWidth=1.5;
+    ctx.strokeRect(x+.75,y+.75,CELL-1.5,CELL-1.5);
+  }
+}
+
+function hexA(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return `rgba(${r},${g},${b},${a})`;}
+
+// ═══════════════════════════════════════════════════════
+// INTERACTION
+// ═══════════════════════════════════════════════════════
+function onMouseMove(e) {
+  if (!isMyTurn() || !GS || GS.phase !== 'place') return;
+  const rc2 = canvas.getBoundingClientRect();
+  updatePreviewAt(e.clientX-rc2.left, e.clientY-rc2.top);
+}
+function onCanvasClick(e) {
+  if (!preview||!preview.valid||!isMyTurn()) return;
+  sendPlace();
+}
+function onTouch(e) {
+  e.preventDefault();
+  if (!isMyTurn()||!GS||GS.phase!=='place') return;
+  const t=e.touches[0]; const rc2=canvas.getBoundingClientRect();
+  updatePreviewAt(t.clientX-rc2.left, t.clientY-rc2.top);
+}
+function onTouchEnd(e) {
+  e.preventDefault();
+  if (preview&&preview.valid&&isMyTurn()) sendPlace();
+}
+
+function updatePreviewAt(mx,my) {
+  const {r,c}=xyToRC(mx,my);
+  const [d1,d2]=GS.dice;
+  const w=orient==='h'?d2:d1, h=orient==='h'?d1:d2;
+  const ar=r-Math.floor(h/2), ac=c-Math.floor(w/2);
+  preview={r:ar,c:ac,w,h,valid:canPlace(ar,ac,w,h)};
+  document.getElementById('btn-place').disabled=!preview.valid;
+  drawFullGrid(GS); drawPreview();
+}
+
+function canPlace(r,c,w,h) {
+  if (!GS) return false;
+  if (r<0||c<0||r+h>GS.side||c+w>GS.side) return false;
+  for (let dr=-1;dr<=h;dr++) for (let dc=-1;dc<=w;dc++) {
+    const pr=r+dr,pc=c+dc;
+    if (pr<0||pr>=GS.side||pc<0||pc>=GS.side) continue;
+    const idx=pr*GS.side+pc;
+    const inRect=dr>=0&&dr<h&&dc>=0&&dc<w;
+    if (inRect) { if (GS.grid[idx]>=0) return false; }
+    else { const o=GS.grid[idx]; if (o>=0&&o!==myPlayerIdx) return false; }
+  }
+  return true;
+}
+
+// ═══════════════════════════════════════════════════════
+// UI STATE
+// ═══════════════════════════════════════════════════════
+function isMyTurn() { return GS && GS.currentPlayer === myPlayerIdx; }
+
+function applyGameState(gs, redraw=true) {
+  if (!gs) return;
+  GS = gs;
+  if (redraw) drawFullGrid(gs);
+  renderScoreboard(gs);
+  document.getElementById('round-display').textContent = `${gs.currentRound}/${gs.nR}`;
+
+  const cp = gs.currentPlayer;
+  const cpName = gs.players[cp]?.name || '—';
+  document.getElementById('turn-player-name').textContent = cpName;
+  document.getElementById('turn-player-name').style.color = PLAYER_COLORS[cp];
+  document.getElementById('die1').style.borderColor = PLAYER_COLORS[cp];
+  document.getElementById('die2').style.borderColor = PLAYER_COLORS[cp];
+
+  const myTurn = isMyTurn();
+  const waiting = document.getElementById('waiting-overlay');
+
+  if (gs.phase === 'roll') {
+    document.getElementById('rect-hint').style.display='none';
+    show('btn-roll'); hide('btn-orient'); hide('btn-place'); hide('btn-skip');
+    document.getElementById('btn-roll').disabled = !myTurn;
+    waiting.style.display = myTurn ? 'none' : 'flex';
+    document.getElementById('waiting-text').textContent = `Хід гравця ${cpName}…`;
+    if (myTurn) setStatus('Твій хід — кидай кубики!','ok');
+    else setStatus(`Хід гравця ${cpName}`,'');
+  } else if (gs.phase === 'place') {
+    if (myTurn) {
+      showMyPlaceControls();
+      waiting.style.display='none';
+    } else {
+      hide('btn-roll'); hide('btn-orient'); hide('btn-place'); hide('btn-skip');
+      waiting.style.display='flex';
+      document.getElementById('waiting-text').textContent = `${cpName} обирає місце…`;
+    }
+  }
+}
+
+function showMyPlaceControls() {
+  hide('btn-roll'); show('btn-orient'); show('btn-place'); show('btn-skip');
+  document.getElementById('btn-place').disabled=true;
+  setStatus('Обери місце на полі та клікни для підтвердження','');
+}
+
+function animateDice(dice) {
+  const d1=document.getElementById('die1'),d2=document.getElementById('die2');
+  d1.classList.add('rolling'); d2.classList.add('rolling');
+  setTimeout(()=>{d1.classList.remove('rolling');d2.classList.remove('rolling');},420);
+  d1.textContent=dice[0]; d2.textContent=dice[1];
+}
+
+function updateRectLabel(dice) {
+  const w=orient==='h'?dice[1]:dice[0], h=orient==='h'?dice[0]:dice[1];
+  document.getElementById('rect-label').textContent=`${w}×${h}`;
+  document.getElementById('pts-label').textContent=dice[0]*dice[1];
+}
+
+function toggleOrient() {
+  orient=orient==='h'?'v':'h';
+  document.getElementById('btn-orient').textContent=orient==='h'?'↕ Повернути':'↔ Повернути';
+  if (GS) updateRectLabel(GS.dice);
+  if (preview) updatePreviewAt(
+    (preview.c+Math.floor(preview.w/2))*(CELL+GAP),
+    (preview.r+Math.floor(preview.h/2))*(CELL+GAP)
+  );
+}
+
+function renderScoreboard(gs) {
+  const sb=document.getElementById('scoreboard');
+  sb.innerHTML='';
+  gs.players.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='score-card'+(i===gs.currentPlayer?' active':'');
+    card.style.borderColor=i===gs.currentPlayer?PLAYER_COLORS[i]:'var(--border)';
+    const hist=(gs.history[i]||[]).slice(-4).join(', ');
+    card.innerHTML=`
+      <div class="sc-name"><div class="color-dot" style="background:${PLAYER_COLORS[i]}"></div>${p.name}</div>
+      <div class="sc-score" style="color:${PLAYER_COLORS[i]}">${gs.scores[i]}</div>
+      <div class="sc-history">${hist||'—'}</div>`;
+    sb.appendChild(card);
+  });
+}
+
+function handleBonusEvent(event, playerIdx) {
+  const pname = localPlayers[playerIdx]?.name || 'Гравець';
+  if (!event) return;
+  if (event.type==='mine') {
+    showToast('💣','Міна!',`${pname}: половина клітинок знищена, −10 балів`);
+    if (event.destroyed) flashCells(event.destroyed);
+  } else if (event.type==='block') {
+    showToast('⭐','Блок!',`${pname}: +${event.extra} клітинок, +5 балів`);
+  } else if (event.type==='both') {
+    showToast('💣⭐','Колізія!',`${pname}: обидва ефекти`);
+  }
+}
+
+function flashCells(cells) {
+  let f=6;
+  function tick(){
+    drawFullGrid(GS);
+    if(f%2===0) cells.forEach(idx=>{
+      const r=Math.floor(idx/GS.side),c=idx%GS.side;
+      const {x,y}=cellXY(r,c);
+      ctx.fillStyle='rgba(255,80,80,.7)';
+      ctx.fillRect(x,y,CELL,CELL);
+    });
+    f--;
+    if(f>0) requestAnimationFrame(tick);
+    else drawFullGrid(GS);
+  }
+  requestAnimationFrame(tick);
+}
+
+let _toastTimer=null;
+function showToast(icon,title,desc) {
+  const t=document.getElementById('bonus-toast');
+  document.getElementById('bt-icon').textContent=icon;
+  document.getElementById('bt-title').textContent=title;
+  document.getElementById('bt-desc').textContent=desc;
+  t.style.borderColor=icon.includes('💣')?'var(--mine)':'var(--block)';
+  t.classList.add('show');
+  if(_toastTimer) clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+function showEndScreen(gs) {
+  showScreen('end-screen');
+  const sorted=gs.players.map((p,i)=>({name:p.name,score:gs.scores[i],cells:gs.cells[i],color:PLAYER_COLORS[i]}))
+    .sort((a,b)=>b.score-a.score);
+  document.getElementById('end-title').textContent=`${sorted[0].name} перемагає!`;
+  const medals=['🥇','🥈','🥉'];
+  const list=document.getElementById('results-list');
+  list.innerHTML='';
+  sorted.forEach((p,i)=>{
+    const row=document.createElement('div');
+    row.className='result-row'+(i===0?' winner':'');
+    row.innerHTML=`
+      <div>
+        <div class="rr-name"><div class="color-dot" style="background:${p.color}"></div>${medals[i]||''}${p.name}</div>
+        <div class="rr-detail">Захоплено клітинок: ${p.cells||0}</div>
+      </div>
+      <div class="rr-score" style="color:${p.color}">${p.score}</div>`;
+    list.appendChild(row);
+  });
+}
+
+function setStatus(msg,type){
+  const el=document.getElementById('status-msg');
+  el.textContent=msg;
+  el.className='status-msg'+(type?` ${type}`:'');
+}
+function show(id){const el=document.getElementById(id);if(el)el.style.display='';}
+function hide(id){const el=document.getElementById(id);if(el)el.style.display='none';}
+</script>
+</body>
+</html>
