@@ -1,0 +1,55 @@
+{
+  "roll": "🎲 Roll",
+  "rollCooldown": "⏳ {{seconds}}s",
+  "noCanvas": "No timelapse data available",
+  "status": {
+    "active": "Active",
+    "finished": "Finished",
+    "cooldown": "Cooldown: {{seconds}}s",
+    "noClan": "You need a clan to use battle mode",
+    "loadError": "Failed to load",
+    "browserNoVideo": "This browser can't record canvas video — only PNG frame is available.",
+    "noExport": "Your browser can't record canvas video — save a frame instead.",
+    "noExportHint": "Try 'Frame only' or a different browser"
+  },
+  "toast": {
+    "completed": "Canvas complete!",
+    "completedBody": "Your clan reproduced the image perfectly!",
+    "videoSaved": "Video saved"
+  },
+  "snack": {
+    "painted": "{{name}} painted a rectangle"
+  },
+  "contributors": {
+    "empty": "Nobody has painted yet — be the first!",
+    "strokes": "{{count}} strokes"
+  },
+  "standings": {
+    "accuracy": "acc.",
+    "purity": "pur.",
+    "activity": "act.",
+    "efficiency": "eff.",
+    "speed": "spd."
+  },
+  "timelapse": {
+    "play": "▶ Play",
+    "pause": "⏸ Pause"
+  },
+  "export": {
+    "recordBusy": "⏺ Recording…",
+    "recordBtn": "🎬 Save video",
+    "frameBtn": "🖼 Frame only (PNG)",
+    "recordingStatus": "Recording {{seconds}}s in real time — keep this tab open.",
+    "preparingFrame": "Preparing frame…",
+    "done": "Done: {{name}} · {{size}} MB",
+    "doneFrame": "Done: {{name}}",
+    "failed": "Failed to record video",
+    "frameFailed": "Failed to save frame",
+    "phase": {
+      "intro": "Titles",
+      "build": "Building",
+      "outro": "Finale"
+    },
+    "phaseProgress": "{{phase}} — {{percent}}%"
+  }
+}

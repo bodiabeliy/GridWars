@@ -1,0 +1,55 @@
+{
+  "roll": "🎲 Кинути",
+  "rollCooldown": "⏳ {{seconds}}с",
+  "noCanvas": "Немає даних для таймлапсу",
+  "status": {
+    "active": "Активна",
+    "finished": "Завершена",
+    "cooldown": "Перезарядка: {{seconds}}с",
+    "noClan": "Для кланового режиму потрібен клан",
+    "loadError": "Помилка завантаження",
+    "browserNoVideo": "Цей браузер не записує відео з полотна — доступний лише кадр PNG.",
+    "noExport": "Браузер не вміє записувати відео з полотна — збережи кадр.",
+    "noExportHint": "Спробуй «Тільки кадр» або інший браузер"
+  },
+  "toast": {
+    "completed": "Полотно завершено!",
+    "completedBody": "Ваш клан відтворив картинку повністю!",
+    "videoSaved": "Відео збережено"
+  },
+  "snack": {
+    "painted": "{{name}} намалював(ла) прямокутник"
+  },
+  "contributors": {
+    "empty": "Ще ніхто не малював — почни першим.",
+    "strokes": "{{count}} мазків"
+  },
+  "standings": {
+    "accuracy": "точн.",
+    "purity": "чист.",
+    "activity": "акт.",
+    "efficiency": "від.",
+    "speed": "шв."
+  },
+  "timelapse": {
+    "play": "▶ Відтворити",
+    "pause": "⏸ Пауза"
+  },
+  "export": {
+    "recordBusy": "⏺ Запис…",
+    "recordBtn": "🎬 Зберегти відео",
+    "frameBtn": "🖼 Тільки кадр PNG",
+    "recordingStatus": "Запис {{seconds}} с у реальному часі — не закривай вкладку.",
+    "preparingFrame": "Готуємо кадр…",
+    "done": "Готово: {{name}} · {{size}} МБ",
+    "doneFrame": "Готово: {{name}}",
+    "failed": "Не вдалося записати відео",
+    "frameFailed": "Не вдалося зберегти кадр",
+    "phase": {
+      "intro": "Титри",
+      "build": "Малюємо",
+      "outro": "Фінал"
+    },
+    "phaseProgress": "{{phase}} — {{percent}}%"
+  }
+}

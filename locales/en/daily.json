@@ -1,0 +1,42 @@
+{
+  "subtitle": "{{artName}} · {{dateKey}} · same puzzle for all players worldwide",
+  "status": {
+    "todayResult": "Today's best: {{score}} pts. You can still improve.",
+    "intro": "All 10 rolls are revealed upfront — plan your fill carefully.",
+    "cannotPlace": "Doesn't fit here — rectangles can't overlap.",
+    "allRollsUsed": "All rolls placed. Submit your result or try a different layout.",
+    "undone": "Move undone.",
+    "reset": "Board cleared — try another layout.",
+    "noMoves": "Place at least one rectangle first.",
+    "accepted": "Accepted: {{score}} pts.",
+    "notImproved": "Weaker attempt. Your best today: {{best}}."
+  },
+  "toast": {
+    "mineTitle": "Mine!",
+    "minePts": "−{{pts}} pts",
+    "blockTitle": "Bonus zone!",
+    "blockPts": "+{{pts}} pts",
+    "scoreTitle": "{{score}} pts",
+    "rankDetail": "Rank {{rank}} of {{total}}",
+    "accepted": "Result recorded"
+  },
+  "score": {
+    "covered": "Silhouette covered",
+    "overflow": "Outside outline",
+    "blocks": "Bonus zones",
+    "mines": "Mines",
+    "usedArea": "Area placed",
+    "completion": "Completion",
+    "skipped": "Skipped rolls",
+    "perfect": "Perfect fill",
+    "empty": "Place your first rectangle."
+  },
+  "leaderboard": {
+    "empty": "No one has played today yet. Be the first.",
+    "playerCount": "{{count}} players",
+    "topPercent": "top {{percent}}%"
+  },
+  "countdown": {
+    "updating": "Updating…"
+  }
+}

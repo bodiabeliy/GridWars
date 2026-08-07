@@ -1,0 +1,8 @@
+{
+  "accountRequired": "Для цієї дії потрібен акаунт",
+  "emailUnverified": "Підтверди пошту, щоб брати участь у рейтингу",
+  "internalError": "Внутрішня помилка сервера",
+  "unknownPeriod": "Невідомий період",
+  "notFound": "Не знайдено",
+  "signInRequired": "Потрібен вхід"
+}

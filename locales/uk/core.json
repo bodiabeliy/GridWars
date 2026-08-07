@@ -1,0 +1,7 @@
+{
+  "connected": "Підключено",
+  "disconnected": "Відключено",
+  "badResponse": "Сервер відповів {{status}}",
+  "errorStatus": "Помилка {{status}}",
+  "unit": { "hour": "г", "minute": "хв", "second": "с" }
+}

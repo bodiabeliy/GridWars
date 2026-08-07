@@ -1,0 +1,8 @@
+{
+  "accountRequired": "This action requires an account",
+  "emailUnverified": "Verify your email to take part in the rating",
+  "internalError": "Internal server error",
+  "unknownPeriod": "Unknown period",
+  "notFound": "Not found",
+  "signInRequired": "Sign in required"
+}

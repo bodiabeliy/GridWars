@@ -1,0 +1,7 @@
+{
+  "connected": "Connected",
+  "disconnected": "Disconnected",
+  "badResponse": "Server responded {{status}}",
+  "errorStatus": "Error {{status}}",
+  "unit": { "hour": "h", "minute": "m", "second": "s" }
+}

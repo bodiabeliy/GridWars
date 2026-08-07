@@ -1,0 +1,14 @@
+{
+  "install": "Install",
+  "installPitch": "Add Ploshcha to your home screen — it launches instantly and runs like a native app.",
+  "installed": "Ploshcha installed",
+  "installUnavailable": "Your browser does not offer installation on this device",
+  "updateReady": "A new version of the game is available",
+  "updateNow": "Update",
+  "later": "Later",
+  "iosTitle": "Installing on iPhone and iPad",
+  "iosBody": "Safari has no install button — it is done through the Share menu.",
+  "iosStep1": "Tap the Share button at the bottom of the screen",
+  "iosStep2": "Scroll down and choose “Add to Home Screen”",
+  "iosStep3": "Confirm — and Ploshcha will appear among your apps"
+}

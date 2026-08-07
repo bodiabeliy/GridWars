@@ -1,0 +1,46 @@
+{
+  "defaultPlayer": "Player",
+  "defaultBot": "Computer 🤖",
+  "lobby": {
+    "badgeHost": "Host",
+    "badgeBot": "🤖 Bot",
+    "badgePlayer": "Player",
+    "needMorePlayers": "Need at least 1 more player",
+    "ready": "Ready: {{count}} players"
+  },
+  "menu": {
+    "enterCode": "Enter room code"
+  },
+  "status": {
+    "myTurnRoll": "Your turn — roll the dice!",
+    "botThinking": "🤖 {{name}} is thinking…",
+    "waitingRoll": "{{name}}'s turn",
+    "waitingPlace": "{{name}} is choosing…",
+    "botPlacing": "🤖 {{name}} is placing…",
+    "choosePlacement": "Hover over the board and click to place",
+    "noPreview": "Choose a spot on the board",
+    "playerDisconnected": "A player disconnected",
+    "playerSkipped": "{{name}} skipped their turn"
+  },
+  "waiting": {
+    "playerTurn": "{{name}}'s turn…",
+    "playerPlacing": "{{name}} is choosing a spot…"
+  },
+  "orient": {
+    "vertical": "↕ Rotate",
+    "horizontal": "↔ Rotate"
+  },
+  "toast": {
+    "copiedCode": "Copied!",
+    "mineTitle": "Mine!",
+    "mineDetail": "{{name}}: −{{cells}} cells, −10 pts",
+    "blockTitle": "Block!",
+    "blockDetail": "{{name}}: +{{cells}} cells, +5 pts",
+    "collisionTitle": "💣⭐ Collision!",
+    "collisionDetail": "Effects cancel each other out"
+  },
+  "end": {
+    "winner": "{{name}} wins!",
+    "cellsDetail": "Cells: {{count}}"
+  }
+}

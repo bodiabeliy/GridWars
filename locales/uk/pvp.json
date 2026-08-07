@@ -1,0 +1,46 @@
+{
+  "defaultPlayer": "Гравець",
+  "defaultBot": "Комп'ютер 🤖",
+  "lobby": {
+    "badgeHost": "Хост",
+    "badgeBot": "🤖 Бот",
+    "badgePlayer": "Гравець",
+    "needMorePlayers": "Потрібен ще хоча б 1 гравець",
+    "ready": "Готові: {{count}} гравців"
+  },
+  "menu": {
+    "enterCode": "Введи код кімнати"
+  },
+  "status": {
+    "myTurnRoll": "Твій хід — кидай кубики!",
+    "botThinking": "🤖 {{name}} думає…",
+    "waitingRoll": "Хід гравця {{name}}",
+    "waitingPlace": "{{name}} обирає місце…",
+    "botPlacing": "🤖 {{name}} обирає позицію…",
+    "choosePlacement": "Наведи на поле і клікни щоб поставити",
+    "noPreview": "Обери місце на полі",
+    "playerDisconnected": "Гравець відключився",
+    "playerSkipped": "{{name}} пропустив хід"
+  },
+  "waiting": {
+    "playerTurn": "Хід гравця {{name}}…",
+    "playerPlacing": "{{name}} обирає місце…"
+  },
+  "orient": {
+    "vertical": "↕ Повернути",
+    "horizontal": "↔ Повернути"
+  },
+  "toast": {
+    "copiedCode": "Скопійовано!",
+    "mineTitle": "Міна!",
+    "mineDetail": "{{name}}: −{{cells}} клітинок, −10 балів",
+    "blockTitle": "Блок!",
+    "blockDetail": "{{name}}: +{{cells}} клітинок, +5 балів",
+    "collisionTitle": "💣⭐ Колізія!",
+    "collisionDetail": "Ефекти скасовують один одного"
+  },
+  "end": {
+    "winner": "{{name}} перемагає!",
+    "cellsDetail": "Клітинок: {{count}}"
+  }
+}

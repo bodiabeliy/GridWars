@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Площа — немає зв'язку</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;600&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0f0e17; color: #f0eeff; font-family: 'Inter', sans-serif;
+  min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(800px 480px at 50% 0%, rgba(124,92,191,.18), transparent 65%);
+}
+.wrap { position: relative; max-width: 420px; }
+img { width: 108px; height: 108px; border-radius: 24px; margin-bottom: 22px; }
+h1 {
+  font-family: 'Unbounded', sans-serif; font-size: 1.3rem; font-weight: 900;
+  background: linear-gradient(135deg, #e94560, #00c2a8);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+p { color: #a8a4c8; font-size: .85rem; line-height: 1.6; margin-top: 12px; }
+.hint {
+  margin-top: 18px; font-size: .74rem; color: #6f6b94; line-height: 1.6;
+  background: #1a1928; border: 1px solid #2e2c45; border-radius: 12px; padding: 13px 15px;
+}
+button {
+  margin-top: 20px; font-family: 'Unbounded', sans-serif; font-size: .72rem; font-weight: 700;
+  border: none; border-radius: 10px; padding: 12px 22px; cursor: pointer; color: #fff;
+  background: linear-gradient(135deg, #e94560, #7c5cbf);
+}
+button:active { transform: scale(.96); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <img src="/icons/icon-192.png" alt="Площа">
+    <h1>Немає зв'язку</h1>
+    <p>Площа встановлена й готова до гри, але зараз не бачить сервера.</p>
+    <div class="hint">
+      Щоденний виклик, кланові події та PvP потребують зʼєднання: головоломка
+      однакова для всіх гравців світу, а результат перевіряє сервер.
+      Щойно мережа зʼявиться — гра продовжиться з того самого місця.
+    </div>
+    <button onclick="location.reload()">Спробувати ще раз</button>
+  </div>
+  <script>
+    // Щойно браузер повідомить про мережу — вертаємось у гру самі.
+    addEventListener('online', () => location.replace('/'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "role": {
+    "leader": "Leader",
+    "officer": "Officer",
+    "member": "Member"
+  },
+  "promote": "⬆ Officer",
+  "demote": "⬇ Member",
+  "stats": {
+    "rating": "Rating",
+    "members": "Members",
+    "events": "Events",
+    "wins": "Wins"
+  },
+  "roster": "Roster",
+  "leave": "🚪 Leave clan",
+  "leaveModal": {
+    "title": "Leave clan?",
+    "body": "You will leave the clan. If you're the leader, leadership will pass to another member.",
+    "confirm": "Leave",
+    "cancel": "Cancel"
+  },
+  "snack": {
+    "roleUpdated": "Role updated",
+    "left": "You left the clan",
+    "created": "Clan created!",
+    "joined": "You joined the clan!"
+  },
+  "mine": {
+    "title": "My clan",
+    "noMember": "You're not in a clan yet. Create one or join by tag."
+  },
+  "create": {
+    "title": "Create a clan",
+    "labelName": "Clan name",
+    "labelTag": "Tag",
+    "tagHint": "(2–5 chars, A–Z 0–9)",
+    "labelEmoji": "Emoji",
+    "labelColor": "Color",
+    "button": "✚ Create",
+    "errorName": "Enter a clan name",
+    "errorTag": "Tag: 2–5 characters, letters and digits only"
+  },
+  "join": {
+    "divider": "or join by tag",
+    "placeholder": "Clan tag",
+    "button": "Join",
+    "errorTag": "Tag: 2–5 characters, letters and digits only"
+  },
+  "list": {
+    "empty": "No clans yet",
+    "memberCount": "{{count}} members",
+    "eventCount": "{{count}} events",
+    "winCount": "{{count}} wins",
+    "joinButton": "Join"
+  }
+}
