@@ -1,0 +1,275 @@
+# ═══════════════════════════════════════════════════════════════
+# Площа / GridWars — CI/CD
+#
+# Мета одна: НІЧОГО не потрапляє в продакшн, доки всі набори тестів не
+# пройшли. Деплой — окрема робота, яка стартує лише після зелених тестів.
+#
+# ── ⚠️ ОБОВ'ЯЗКОВО ЗРОБИ ЦЕ В RENDER, ІНАКШЕ ПАЙПЛАЙН МАРНИЙ ─────
+# У налаштуваннях сервісу вимкни Auto-Deploy (Settings → Build & Deploy →
+# Auto-Deploy → No). Поки він увімкнений, Render деплоїть КОЖЕН пуш сам,
+# не чекаючи на тести, і цей workflow нічого не захищає — він просто
+# запуститься паралельно з деплоєм зламаного коду.
+#
+# Далі: Settings → Deploy Hook → скопіюй URL і поклади його в
+# Settings → Secrets and variables → Actions → New repository secret
+# з іменем RENDER_DEPLOY_HOOK.
+#
+# ── ЩО ТУТ ВІДБУВАЄТЬСЯ ──────────────────────────────────────────
+# Вісім наборів тестів діляться на два типи, і це визначає всю структуру:
+#
+#   офлайнові (env, run, rating, client) — чиста логіка, запускаються як є;
+#   живі      (ws, auth, admin, features) — б'ються по HTTP у справжній
+#                                           сервер, тож його треба підняти.
+#
+# Тому крок «підняти сервер і дочекатися готовності» — не формальність:
+# без очікування тести стартують раніше, ніж відкриється порт, і падають
+# із ECONNREFUSED на рівному місці.
+# ═══════════════════════════════════════════════════════════════
+
+name: CI/CD
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+# Новий пуш скасовує попередній прогін на тій самій гілці: немає сенсу
+# деплоїти застарілий коміт, який уже наздогнали.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Порт саме той, який тести очікують за замовчуванням (test/*.js).
+  TEST_PORT: 3111
+
+jobs:
+  # ═══════════════════════════════════════════════════════════════
+  # 1. ТЕСТИ
+  # ═══════════════════════════════════════════════════════════════
+  test:
+    name: Тести (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      # Не зупиняти другу версію, якщо впала перша: корисно бачити,
+      # це поломка коду чи несумісність саме з однією версією Node.
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+
+    steps:
+      - name: Забрати код
+        uses: actions/checkout@v4
+
+      - name: Поставити Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      # npm ci, а НЕ npm install — свідомо.
+      # ci ставить рівно те, що в package-lock.json, і падає, якщо lock
+      # розійшовся з package.json. install мовчки підтягнув би свіжий
+      # мінор будь-якої залежності, і збірка перестала б бути відтворюваною
+      # (див. SECURITY_CHECKLIST.md §10).
+      - name: Встановити залежності
+        run: npm ci
+
+      # ── Офлайнові набори ─────────────────────────────────────────
+      - name: Тест — завантаження .env
+        run: npm run test:env
+
+      - name: Тест — рушії гри
+        run: npm run test:engines
+
+      - name: Тест — рейтинг і ліги
+        run: npm run test:rating
+
+      - name: Тест — клієнтські модулі (jsdom)
+        run: npm run test:client
+
+      # ── Живий сервер ─────────────────────────────────────────────
+      #
+      # PLOSHA_TRUST_PROXY=1 обов'язковий: тести підставляють різні
+      # X-Forwarded-For, щоб не впертися в ліміти «на IP». Без нього всі
+      # запити виглядають як один клієнт і половина наборів червоніє.
+      #
+      # PLOSHA_REGISTER_LIMIT=300 — тести створюють десятки акаунтів.
+      #
+      # NODE_ENV НЕ виставляємо в production навмисно: у продакшні сервер
+      # відмовляється створювати початкового адміна з дефолтним паролем,
+      # і test:admin не зміг би увійти.
+      #
+      # Ліміти входу (PLOSHA_LOGIN_IP_*) залишаємо ДЕФОЛТНИМИ: test:auth
+      # перевіряє саме їх спрацювання, тож піднімати їх тут не можна.
+      - name: Підняти сервер
+        run: |
+          mkdir -p "$RUNNER_TEMP/plosha-data"
+          PORT=$TEST_PORT \
+          PLOSHA_TRUST_PROXY=1 \
+          PLOSHA_REGISTER_LIMIT=300 \
+          PLOSHA_DATA_DIR="$RUNNER_TEMP/plosha-data" \
+          node server.js > "$RUNNER_TEMP/server.log" 2>&1 &
+          echo "SERVER_PID=$!" >> "$GITHUB_ENV"
+
+      - name: Дочекатися готовності
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "http://localhost:$TEST_PORT/api/languages" > /dev/null 2>&1; then
+              echo "Сервер відповідає (спроба $i)"
+              exit 0
+            fi
+            # Якщо процес уже впав — чекати далі немає сенсу.
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "::error::Сервер завершився під час старту"
+              cat "$RUNNER_TEMP/server.log"
+              exit 1
+            fi
+            sleep 1
+          done
+          echo "::error::Сервер не піднявся за 60 секунд"
+          cat "$RUNNER_TEMP/server.log"
+          exit 1
+
+      - name: Тест — WebSocket і PvP
+        run: npm run test:ws
+
+      - name: Тест — акаунти, сесії, обмеження спроб
+        run: npm run test:auth
+
+      - name: Тест — адмінка й PWA
+        run: npm run test:admin
+
+      - name: Тест — наскрізні сценарії
+        run: npm run test:features
+
+      # Лог сервера при падінні — інакше «щось впало в CI» доводиться
+      # відтворювати локально навпомацки.
+      - name: Лог сервера (при падінні)
+        if: failure()
+        run: |
+          echo "───────── server.log ─────────"
+          cat "$RUNNER_TEMP/server.log" || echo "лог порожній"
+
+      - name: Зупинити сервер
+        if: always()
+        run: kill "$SERVER_PID" 2>/dev/null || true
+
+  # ═══════════════════════════════════════════════════════════════
+  # 2. БЕЗПЕКА ЗАЛЕЖНОСТЕЙ
+  # Окрема робота, щоб її видно було окремим рядком у статусі PR.
+  # ═══════════════════════════════════════════════════════════════
+  security:
+    name: Аудит залежностей
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Забрати код
+        uses: actions/checkout@v4
+
+      - name: Поставити Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Встановити залежності
+        run: npm ci
+
+      # --omit=dev: вразливість у jsdom не має блокувати деплой, бо в
+      # продакшн він не потрапляє. Поріг high — moderate у транзитивних
+      # залежностях трапляється надто часто, щоб бути воротами.
+      - name: npm audit (production)
+        run: npm audit --omit=dev --audit-level=high
+
+      # Ловить рівно ту помилку, від якої рятує npm ci: розходження
+      # package.json і lock-файлу після ручного редагування.
+      - name: Lock-файл синхронний з package.json
+        run: |
+          if ! git diff --exit-code --quiet package-lock.json; then
+            echo "::error::npm ci змінив package-lock.json — перегенеруй і закоміть"
+            git diff package-lock.json
+            exit 1
+          fi
+
+      # Дешева перевірка на найдорожчу помилку з усього чеклиста.
+      - name: Секрети не потрапили в репозиторій
+        run: |
+          if git ls-files --error-unmatch .env 2>/dev/null; then
+            echo "::error::.env відстежується git — це витік секретів"
+            exit 1
+          fi
+          if git ls-files --error-unmatch data/db.json 2>/dev/null; then
+            echo "::error::data/db.json відстежується git — це витік даних гравців"
+            exit 1
+          fi
+          echo "Секретів у списку файлів немає ✔"
+
+  # ═══════════════════════════════════════════════════════════════
+  # 3. ДЕПЛОЙ
+  # Стартує ЛИШЕ якщо обидві роботи вище зелені, і лише з основної гілки.
+  # ═══════════════════════════════════════════════════════════════
+  deploy:
+    name: Деплой на Render
+    needs: [test, security]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL }}
+
+    steps:
+      - name: Перевірити, що хук налаштовано
+        run: |
+          if [ -z "${{ secrets.RENDER_DEPLOY_HOOK }}" ]; then
+            echo "::error::Немає секрету RENDER_DEPLOY_HOOK."
+            echo "Render → Settings → Deploy Hook, потім додай URL у секрети репозиторію."
+            exit 1
+          fi
+
+      - name: Запустити деплой
+        run: |
+          code=$(curl -sS -o /tmp/deploy.out -w '%{http_code}' \
+                   -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}")
+          echo "Render відповів: $code"
+          cat /tmp/deploy.out || true
+          # 2xx — прийнято. Усе інше означає, що деплой не почався.
+          [ "${code%%[0-9][0-9]}" = "2" ] || { echo "::error::Render не прийняв запит"; exit 1; }
+
+      # Деплой прийнято ≠ застосунок живий. Render збирає й перезапускає
+      # сервіс кілька хвилин, тож перевіряємо, що новий процес справді
+      # відповідає. Крок пропускається, якщо PRODUCTION_URL не заданий.
+      - name: Дочекатися живого продакшну
+        if: vars.PRODUCTION_URL != ''
+        run: |
+          url="${{ vars.PRODUCTION_URL }}"
+          echo "Перевіряю $url"
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 10 "$url/api/languages" > /dev/null 2>&1; then
+              echo "Продакшн відповідає (спроба $i) ✔"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Продакшн не відповів за 10 хвилин — перевір логи Render"
+          exit 1
+
+      - name: Підсумок
+        if: success()
+        run: |
+          {
+            echo "### Деплой пройшов ✅"
+            echo ""
+            echo "- Коміт: \`${{ github.sha }}\`"
+            echo "- Гілка: \`${{ github.ref_name }}\`"
+            [ -n "${{ vars.PRODUCTION_URL }}" ] && echo "- URL: ${{ vars.PRODUCTION_URL }}"
+          } >> "$GITHUB_STEP_SUMMARY"

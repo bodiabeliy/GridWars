@@ -1,0 +1,54 @@
+{
+  "id": "/",
+  "name": "Площа · Square Clash",
+  "short_name": "Площа",
+  "description": "Стратегічна гра захоплення території: щоденна головоломка на замощення, кланові pixel-art битви та PvP.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "orientation": "any",
+  "theme_color": "#0f0e17",
+  "background_color": "#0f0e17",
+  "lang": "uk",
+  "dir": "ltr",
+  "categories": ["games", "puzzle", "strategy"],
+  "icons": [
+    { "src": "/icons/icon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/icons/icon-72.png", "sizes": "72x72", "type": "image/png" },
+    { "src": "/icons/icon-96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/icons/icon-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "/icons/icon-144.png", "sizes": "144x144", "type": "image/png" },
+    { "src": "/icons/icon-152.png", "sizes": "152x152", "type": "image/png" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "/icons/icon-384.png", "sizes": "384x384", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Щоденний виклик",
+      "short_name": "Виклик",
+      "description": "Головоломка дня — однакова для всіх гравців світу",
+      "url": "/?screen=daily&source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pixel Art Battle",
+      "short_name": "Battle",
+      "description": "Клановe полотно поточної події",
+      "url": "/?screen=battle&source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Рейтинг і ліги",
+      "short_name": "Рейтинг",
+      "description": "Твоя ліга та світові таблиці",
+      "url": "/?screen=rating&source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

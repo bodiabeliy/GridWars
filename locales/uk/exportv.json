@@ -1,0 +1,26 @@
+{
+  "draw": {
+    "battleTitle": "PIXEL ART BATTLE",
+    "clanFallback": "Клан",
+    "goal": "ЦІЛЬ",
+    "original": "ОРИГІНАЛ",
+    "ourResult": "НАШ РЕЗУЛЬТАТ",
+    "accuracy": "ТОЧНІСТЬ",
+    "strokes": "МАЗКІВ",
+    "contributors": "УЧАСНИКІВ",
+    "perfect": "🏆 ВІДТВОРЕНО ПОВНІСТЮ",
+    "watermark": "ПЛОЩА · PIXEL ART BATTLE"
+  },
+  "build": {
+    "strokeCount": "{{count}} мазків",
+    "reproduced": "ВІДТВОРЕНО",
+    "whoPaints": "ХТО МАЛЮЄ"
+  },
+  "error": {
+    "noMimeType": "Браузер не підтримує запис відео з полотна",
+    "noData": "Немає даних таймлапсу",
+    "emptyFile": "Порожній файл — запис не вдався",
+    "noImage": "Не вдалося створити зображення",
+    "recordError": "Помилка запису"
+  }
+}

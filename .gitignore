@@ -1,0 +1,13 @@
+node_modules/
+data/db.json
+data/*.corrupt.*
+data/db.tmp.json
+# Завантажені аватарки кланів — це користувацький контент, не код.
+data/uploads/
+*.log
+.DS_Store
+node_modules/
+# Локальні налаштування й секрети. .env.example — навпаки, у git.
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,86 @@
+{
+  "defaultPlayer": "Player",
+  "defaultBot": "Computer 🤖",
+  "lobby": {
+    "badgeHost": "Host",
+    "badgeBot": "🤖 Bot",
+    "badgePlayer": "Player",
+    "needMorePlayers": "Need at least 1 more player",
+    "ready": "Ready: {{count}} players"
+  },
+  "menu": {
+    "enterCode": "Enter room code"
+  },
+  "status": {
+    "myTurnRoll": "Your turn — roll the dice!",
+    "botThinking": "🤖 {{name}} is thinking…",
+    "waitingRoll": "{{name}}'s turn",
+    "waitingPlace": "{{name}} is choosing…",
+    "botPlacing": "🤖 {{name}} is placing…",
+    "choosePlacement": "Hover over the board and click to place",
+    "noPreview": "Choose a spot on the board",
+    "playerDisconnected": "A player disconnected",
+    "playerSkipped": "{{name}} skipped their turn"
+  },
+  "waiting": {
+    "playerTurn": "{{name}}'s turn…",
+    "playerPlacing": "{{name}} is choosing a spot…"
+  },
+  "orient": {
+    "vertical": "↕ Rotate",
+    "horizontal": "↔ Rotate"
+  },
+  "toast": {
+    "copiedCode": "Copied!",
+    "mineTitle": "Mine!",
+    "mineDetail": "{{name}}: −{{cells}} cells, −10 pts",
+    "blockTitle": "Block!",
+    "blockDetail": "{{name}}: +{{cells}} cells, +5 pts",
+    "collisionTitle": "💣⭐ Collision!",
+    "collisionDetail": "Effects cancel each other out"
+  },
+  "end": {
+    "winner": "{{name}} wins!",
+    "cellsDetail": "Cells: {{count}}"
+  },
+  "bot": {
+    "coeffTitle": "Bot match — {{pct}}% of the points",
+    "coeffBody": "A match against a real opponent counts in full, a match against the bot counts for {{pct}}%. The final score is always computed by the server, replaying your moves.",
+    "offlineReady": "No connection — that does not stop a bot match. The result is stored on this device and syncs by itself once you are back online.",
+    "offlineStarted": "Playing offline — the result will sync later.",
+    "serverUnreachable": "The server is not responding. Started an offline match; the result will sync later.",
+    "badgeOffline": "Offline bot match · {{pct}}% of the points · syncs later",
+    "badgeOnline": "Bot match · {{pct}}% of the points",
+    "endCoeff": "A bot match counts for {{pct}}%. The server computes the score after verifying the moves."
+  },
+  "offline": {
+    "endSaving": "Saving the result on this device…",
+    "endQueued": "Result saved on this device. It will be sent automatically once you are online.",
+    "endSent": "Result sent for verification.",
+    "endQueueFailed": "Could not save the result: {{error}}. Keep this tab open and try syncing manually.",
+    "endAccepted": "Credited: {{score}} points.",
+    "endAcceptedRp": "Credited: {{score}} points, +{{rp}} RP."
+  },
+  "sync": {
+    "title": "Offline results",
+    "pending": "Waiting to sync: {{count}}",
+    "now": "↻ Sync now",
+    "syncing": "Syncing…",
+    "done": "Synced: {{count}}",
+    "partial": "Synced {{done}} of {{total}}, the rest will retry later",
+    "rejected": "Results rejected by the server: {{count}}",
+    "failed": "Sync failed: {{error}}",
+    "nothing": "Nothing to send — everything is already on its way",
+    "offline": "No connection. We will try again as soon as it is back.",
+    "matchLabel": "Bot match, {{when}}",
+    "itemPending": "waiting",
+    "itemRetry": "retry in {{time}} · {{error}}",
+    "itemAccount": "account required — sign in and the result will count",
+    "itemRejected": "rejected: {{error}}",
+    "itemStalled": "failed {{count}} times — try manually",
+    "discard": "Remove",
+    "discarded": "Result removed from the queue",
+    "queueFull": "The offline queue is full ({{max}}). Sync it, otherwise there is nowhere to store a new match.",
+    "storageUnavailable": "This device would not store the result persistently — keep the tab open until it syncs."
+  }
+}

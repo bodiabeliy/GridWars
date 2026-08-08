@@ -1,0 +1,144 @@
+{
+  "role": {
+    "leader": "Leader",
+    "officer": "Officer",
+    "member": "Member"
+  },
+  "promote": "⬆ Officer",
+  "demote": "⬇ Member",
+  "stats": {
+    "rating": "Rating",
+    "members": "Members",
+    "place": "Place",
+    "events": "Events",
+    "wins": "Wins",
+    "standingNote": "Rank {{rank}} of {{total}} clans · {{members}}/{{max}} members · {{winRate}}% wins"
+  },
+  "roster": {
+    "title": "Roster",
+    "joined": "member since {{date}}",
+    "pixels": "{{count}} pixels"
+  },
+  "leave": "🚪 Leave clan",
+  "leaveModal": {
+    "title": "Leave clan?",
+    "body": "You will leave the clan. If you're the leader, leadership will pass to another member.",
+    "confirm": "Leave",
+    "cancel": "Cancel"
+  },
+  "snack": {
+    "roleUpdated": "Role updated",
+    "left": "You left the clan",
+    "created": "Clan created!",
+    "joined": "You joined the clan!"
+  },
+  "mine": {
+    "title": "My clan",
+    "noMember": "You're not in a clan yet. Create one, accept an invitation, or apply with a tag."
+  },
+  "memberView": {
+    "note": "The full roster, invitations and applications are visible to the leader and officers."
+  },
+  "create": {
+    "title": "Create a clan",
+    "labelName": "Clan name",
+    "labelTag": "Tag",
+    "tagHint": "(2–5 chars, A–Z 0–9)",
+    "labelColor": "Color",
+    "avatarLater": "You can upload the clan avatar right after creating it.",
+    "button": "✚ Create",
+    "errorName": "Enter a clan name",
+    "errorTag": "Tag: 2–5 characters, letters and digits only"
+  },
+  "join": {
+    "divider": "or join with a tag",
+    "placeholder": "Clan tag",
+    "button": "Join",
+    "errorTag": "Tag: 2–5 characters, letters and digits only",
+    "requested": "Application sent — wait for a reply"
+  },
+  "invite": {
+    "title": "Recruiting",
+    "hint": "Ask the player for their friend code — 6 characters. They get an invitation and decide for themselves.",
+    "placeholder": "Friend code",
+    "button": "Invite",
+    "errorCode": "Friend code is 6 characters",
+    "sent": "Invitation sent",
+    "joinedNow": "The player was already waiting — they're in the clan now",
+    "pendingTitle": "Sent invitations",
+    "empty": "Nobody invited yet",
+    "revoke": "Revoke",
+    "revoked": "Invitation revoked",
+    "expires": "{{time}} left",
+    "myCode": "Your friend code"
+  },
+  "invites": {
+    "title": "Clan invitations",
+    "from": "invited by {{name}}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "accepted": "You're in the clan!",
+    "declined": "Invitation declined"
+  },
+  "requests": {
+    "title": "Join requests",
+    "empty": "No new requests",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Player accepted into the clan",
+    "rejected": "Request rejected"
+  },
+  "outgoing": {
+    "title": "Your requests",
+    "waiting": "awaiting review",
+    "cancel": "Cancel",
+    "canceled": "Request cancelled"
+  },
+  "kick": {
+    "button": "Kick",
+    "title": "Kick from the clan?",
+    "body": "{{name}} will lose their place in the clan. They can only return with a new invitation.",
+    "confirm": "Kick",
+    "done": "{{name}} is no longer in the clan"
+  },
+  "transfer": {
+    "button": "Transfer clan",
+    "title": "Transfer leadership?",
+    "body": "{{name}} becomes the clan leader and you become an officer. Only the new leader can undo this.",
+    "confirm": "Transfer",
+    "done": "{{name}} is now the clan leader"
+  },
+  "settings": {
+    "title": "Settings",
+    "openJoin": "Open join by tag",
+    "openJoinHint": "Off — players send a request and you and your officers decide. On — anyone who saw the tag walks in.",
+    "saved": "Settings saved"
+  },
+  "avatar": {
+    "title": "Clan avatar",
+    "hint": "PNG, JPEG or WebP. The image is centre-cropped to a 128×128 square.",
+    "edit": "Change",
+    "choose": "Choose file",
+    "save": "Save",
+    "remove": "Remove",
+    "cancel": "Cancel",
+    "updated": "Avatar updated",
+    "removed": "Avatar removed",
+    "tooBig": "File too large — up to 8 MB",
+    "badType": "Only PNG, JPEG and WebP are supported",
+    "readError": "Could not read the file"
+  },
+  "time": {
+    "days": "{{count}} d",
+    "hours": "{{count}} h",
+    "soon": "less than an hour",
+    "expired": "expired"
+  },
+  "list": {
+    "empty": "No clans yet",
+    "memberCount": "{{count}} members",
+    "eventCount": "{{count}} events",
+    "winCount": "{{count}} wins",
+    "joinButton": "Join"
+  }
+}

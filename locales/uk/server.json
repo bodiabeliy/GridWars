@@ -1,0 +1,7 @@
+{
+  "accountRequired": "Для цієї дії потрібен акаунт",
+  "internalError": "Внутрішня помилка сервера",
+  "unknownPeriod": "Невідомий період",
+  "notFound": "Не знайдено",
+  "signInRequired": "Потрібен вхід"
+}

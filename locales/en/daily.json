@@ -1,0 +1,80 @@
+{
+  "subtitle": "{{artName}} · {{dateKey}} · same puzzle for all players worldwide",
+  "status": {
+    "todayResult": "Today's best: {{score}} pts. You can still improve.",
+    "intro": "All 10 rolls are revealed upfront — plan your fill carefully.",
+    "cannotPlace": "Doesn't fit here — rectangles can't overlap.",
+    "missesShape": "Not a single cell lands on the silhouette — the roll would be wasted.",
+    "allRollsUsed": "All rolls placed. Submit your result or try a different layout.",
+    "undone": "Move undone.",
+    "reset": "Board cleared — try another layout.",
+    "noMoves": "Place at least one rectangle first.",
+    "accepted": "Accepted: {{score}} pts.",
+    "notImproved": "Weaker attempt. Your best today: {{best}}."
+  },
+  "submitBtn": {
+    "fresh": "✔ Submit result",
+    "again": "↻ Submit a better attempt",
+    "sending": "⏳ Sending…",
+    "sent": "✅ Result recorded"
+  },
+  "stats": {
+    "clipped": "Clipped"
+  },
+  "legend": {
+    "clipped": "Clipped away (discarded)"
+  },
+  "toast": {
+    "mineTitle": "Mine!",
+    "minePts": "−{{pts}} pts",
+    "blockTitle": "Bonus zone!",
+    "blockPts": "+{{pts}} pts",
+    "scoreTitle": "{{score}} pts",
+    "rankDetail": "Rank {{rank}} of {{total}}",
+    "accepted": "Result recorded"
+  },
+  "score": {
+    "covered": "Silhouette covered",
+    "clipped": "Clipped area",
+    "blocks": "Bonus zones",
+    "mines": "Mines",
+    "usedArea": "Area placed",
+    "completion": "Completion",
+    "skipped": "Skipped rolls",
+    "perfect": "Perfect fill",
+    "empty": "Place your first rectangle."
+  },
+  "help": {
+    "open": "How to play",
+    "title": "How the Daily Challenge works",
+    "lead": "Today's puzzle is identical for every player worldwide: the same board, the same mines and bonuses, the same 10 rolls. And all 10 are shown upfront. This one is won by planning, not by luck.",
+    "clipTitle": "Whatever doesn't fit gets clipped",
+    "clipFit": "Landed whole",
+    "clipCut": "Corner clipped",
+    "clipNote": "A rectangle is placed only where it lands on the silhouette; the rest disappears. You can't spoil the figure any more, but lost area costs points — so a big roll in a small nook is a waste.",
+    "controlsTitle": "Controls",
+    "keyRotate": "rotate the rectangle",
+    "keyUndo": "undo the last move",
+    "keyPickRoll": "click a queued roll — place them out of order",
+    "keyReset": "“Restart” clears the board: try as many layouts as you like",
+    "scoreTitle": "How scoring works",
+    "scoreCovered": "Per silhouette cell covered",
+    "scoreRollArea": "Per cell of the roll's area",
+    "scoreClipped": "Per clipped cell",
+    "scoreBlock": "Per bonus zone collected",
+    "scoreMine": "Per mine hit",
+    "scoreCompletion": "Multiplier on the coverage share",
+    "scorePerfect": "Silhouette fully covered with nothing clipped",
+    "scoreSkip": "Per unused roll",
+    "scoreNote": "Submit as many attempts as you like — the best one counts.",
+    "gotIt": "Got it"
+  },
+  "leaderboard": {
+    "empty": "No one has played today yet. Be the first.",
+    "playerCount": "{{count}} players",
+    "topPercent": "top {{percent}}%"
+  },
+  "countdown": {
+    "updating": "Updating…"
+  }
+}

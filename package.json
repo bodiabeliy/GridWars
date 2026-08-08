@@ -1,17 +1,50 @@
 {
-  "name": "territory-game",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "plosha",
+  "version": "6.0.0",
+  "description": "Площа — стратегічна гра захоплення території. Daily Challenge, Pixel Art Battle, PvP з офлайн-ботом. Акаунти, клани із запрошеннями й аватарками, ліги, світові таблиці, таймлапс 9:16, i18n, PWA й адмін-панель із конвертером фото.",
+  "main": "server.js",
+  "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "icons": "python3 tools/make-icons.py",
+    "seed": "node tools/seed.js",
+    "seed:reset": "node tools/seed.js --reset",
+    "test": "node test/env.js && node test/run.js && node test/rating.js",
+    "test:env": "node test/env.js",
+    "test:engines": "node test/run.js",
+    "test:rating": "node test/rating.js",
+    "test:ws": "node test/ws.js",
+    "test:auth": "node test/auth.js",
+    "test:admin": "node test/admin.js",
+    "test:features": "node test/features.js",
+    "test:client": "node test/client.js",
+    "test:all": "node test/env.js && node test/run.js && node test/rating.js && node test/ws.js && node test/auth.js && node test/admin.js && node test/features.js && node test/client.js",
+    "demo": "node test/build-demo.js && node test/build-export-demo.js"
   },
-  "keywords": [],
+  "keywords": [
+    "game",
+    "pixel-art",
+    "multiplayer",
+    "websocket",
+    "puzzle",
+    "clans",
+    "leagues",
+    "timelapse",
+    "i18n",
+    "pwa"
+  ],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "express": "^5.2.1",
-    "uuid": "^14.0.1",
+    "i18next": "^26.3.6",
     "ws": "^8.21.1"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
   }
 }

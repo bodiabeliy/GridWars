@@ -1,0 +1,26 @@
+{
+  "draw": {
+    "battleTitle": "PIXEL ART BATTLE",
+    "clanFallback": "Clan",
+    "goal": "TARGET",
+    "original": "ORIGINAL",
+    "ourResult": "OUR RESULT",
+    "accuracy": "ACCURACY",
+    "strokes": "STROKES",
+    "contributors": "MEMBERS",
+    "perfect": "🏆 PERFECT MATCH",
+    "watermark": "PLOSHA · PIXEL ART BATTLE"
+  },
+  "build": {
+    "strokeCount": "{{count}} strokes",
+    "reproduced": "REPRODUCED",
+    "whoPaints": "WHO IS PAINTING"
+  },
+  "error": {
+    "noMimeType": "Browser does not support canvas video recording",
+    "noData": "No timelapse data",
+    "emptyFile": "Empty file — recording failed",
+    "noImage": "Failed to create image",
+    "recordError": "Recording error"
+  }
+}

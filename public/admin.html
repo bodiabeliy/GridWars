@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Площа — адмін-панель</title>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/admin.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body class="admin">
+
+<header class="app-header">
+  <div class="brand">
+    <div>
+      <h1>ПЛОЩА · АДМІН</h1>
+      <div class="brand-sub" id="admin-sub">Метрики проєкту й генерація контенту</div>
+    </div>
+  </div>
+  <span class="spacer"></span>
+  <div class="online-pill" id="online-pill" title="Гравці онлайн">
+    <span class="online-dot"></span>
+    <span id="online-count">—</span>
+    <span class="online-label">онлайн</span>
+  </div>
+  <a class="btn btn-ghost btn-sm" href="/">← До гри</a>
+</header>
+
+<!-- ═══ ЗАКРИТИЙ ДОСТУП ═══ -->
+<div id="admin-gate" class="screen active">
+  <div class="card" style="max-width:520px;margin:0 auto">
+    <div class="empty-state">
+      <span class="es-icon">🔒</span>
+      <div id="gate-message">Перевіряємо доступ…</div>
+      <div class="note small" id="gate-hint" style="margin-top:14px;text-align:left"></div>
+      <div class="btn-row" style="justify-content:center;margin-top:16px">
+        <a class="btn btn-primary" href="/">Повернутись до гри</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ПАНЕЛЬ ═══ -->
+<div id="admin-panel" class="screen">
+  <div class="tabs admin-tabs">
+    <button class="tab active" data-tab="metrics">📊 Метрики</button>
+    <button class="tab" data-tab="pixelize">🎨 Конвертер у pixel art</button>
+  </div>
+
+  <!-- ── МЕТРИКИ ── -->
+  <div id="tab-metrics" class="admin-tab active">
+    <div class="row wrap" style="margin-bottom:14px">
+      <span class="tiny muted" id="metrics-updated">—</span>
+      <span class="spacer"></span>
+      <label class="tiny muted"><input type="checkbox" id="metrics-auto" checked> автооновлення</label>
+      <button class="btn btn-ghost btn-sm" id="metrics-refresh">⟳ Оновити</button>
+    </div>
+    <div id="metrics-body"></div>
+  </div>
+
+  <!-- ── КОНВЕРТЕР ── -->
+  <div id="tab-pixelize" class="admin-tab">
+    <div class="note small" style="margin-bottom:14px" id="pixelize-intro"></div>
+
+    <div class="pix-layout">
+      <!-- Ліва колонка: джерело й налаштування -->
+      <div class="pix-side">
+        <div class="panel">
+          <div class="panel-title">Джерело</div>
+          <div class="dropzone" id="pix-drop">
+            <input type="file" id="pix-file" accept="image/*" hidden>
+            <span class="dz-icon">🖼</span>
+            <div class="dz-text">Перетягни фото сюди<br><span class="muted tiny">або клікни, щоб обрати</span></div>
+          </div>
+          <div class="tiny muted" id="pix-source-info" style="margin-top:8px"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Призначення</div>
+          <div class="tabs" id="pix-mode">
+            <button class="tab active" data-mode="daily">🧩 Щоденний виклик</button>
+            <button class="tab" data-mode="battle">🎨 Pixel Art Battle</button>
+          </div>
+          <div id="pix-target-controls"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Налаштування</div>
+          <div id="pix-controls"></div>
+        </div>
+      </div>
+
+      <!-- Права колонка: попередній перегляд -->
+      <div class="pix-main">
+        <div class="panel">
+          <div class="row" style="margin-bottom:10px">
+            <span class="panel-title" style="margin:0">Попередній перегляд</span>
+            <span class="spacer"></span>
+            <span class="tiny muted" id="pix-stats">—</span>
+          </div>
+          <div class="pix-previews">
+            <figure class="pix-fig">
+              <figcaption>Оригінал</figcaption>
+              <canvas id="pix-src"></canvas>
+            </figure>
+            <figure class="pix-fig">
+              <figcaption>Піксель-арт</figcaption>
+              <canvas id="pix-pix"></canvas>
+            </figure>
+            <figure class="pix-fig">
+              <figcaption id="pix-result-caption">Результат</figcaption>
+              <canvas id="pix-out"></canvas>
+            </figure>
+          </div>
+          <div class="pix-warn" id="pix-warn" style="display:none"></div>
+          <!-- Надійність силуету: окремий блок, бо він НЕ блокує публікацію,
+               а лише попереджає, що фігури тут не знайшлось. -->
+          <div class="pix-warn" id="pix-quality" style="display:none"></div>
+          <div class="row wrap" style="margin-top:14px;gap:8px">
+            <button class="btn btn-green" id="pix-publish" disabled>✔ Опублікувати</button>
+            <button class="btn btn-ghost btn-sm" id="pix-download" disabled>⬇ Завантажити PNG</button>
+            <span class="spacer"></span>
+            <span class="export-status" id="pix-status"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Опубліковане</div>
+          <div id="pix-published"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast">
+  <span id="toast-icon">📊</span>
+  <div id="toast-title">—</div>
+  <div id="toast-desc">—</div>
+</div>
+<div id="snack" class="snack"></div>
+<div class="modal-back" id="modal-back"><div class="modal" id="modal-box"></div></div>
+
+<script type="module" src="/js/admin/app.js"></script>
+</body>
+</html>

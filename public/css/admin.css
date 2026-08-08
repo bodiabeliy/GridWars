@@ -1,0 +1,263 @@
+/* ══════════════════════════════════════════════════════════════
+   АДМІН-ПАНЕЛЬ
+   Успадковує токени й компоненти з styles.css — панель має виглядати
+   частиною проєкту, а не окремим інструментом.
+════════════════════════════════════════════════════════════════ */
+
+body.admin { padding: 12px 16px 48px; }
+body.admin .screen { max-width: 1320px; }
+.admin-tabs { max-width: 520px; }
+.admin-tab { display: none; }
+.admin-tab.active { display: block; }
+
+/* ── Лічильник онлайн ── */
+.online-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: .8rem;
+}
+.online-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, .6);
+  animation: onlinePulse 2.2s ease-out infinite;
+}
+.online-pill.stale .online-dot { background: var(--dim); animation: none; }
+#online-count { font-family: 'Unbounded', sans-serif; font-weight: 900; color: var(--green); }
+.online-pill.stale #online-count { color: var(--dim); }
+.online-label { font-size: .68rem; color: var(--dim); }
+@keyframes onlinePulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .5); }
+  70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* ── Сітка метрик ── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.metric-label {
+  font-size: .6rem; color: var(--dim);
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.metric-value {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.75rem; font-weight: 900;
+  margin-top: 4px; line-height: 1.1;
+}
+.metric-value.good { color: var(--green); }
+.metric-value.gold { color: var(--gold); }
+.metric-value.accent { color: var(--p2); }
+.metric-sub { font-size: .66rem; color: var(--dim); margin-top: 5px; line-height: 1.45; }
+.metric-delta { font-size: .66rem; font-weight: 700; }
+.metric-delta.up { color: var(--green); }
+.metric-delta.down { color: var(--mine); }
+
+.metric-section {
+  font-family: 'Unbounded', sans-serif;
+  font-size: .72rem; font-weight: 700;
+  color: var(--neutral);
+  text-transform: uppercase; letter-spacing: .1em;
+  margin: 22px 0 12px;
+}
+
+/* ── Простий стовпчиковий графік ── */
+.chart {
+  display: flex; align-items: flex-end; gap: 4px;
+  height: 130px; padding: 8px 0 0;
+}
+.chart-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.chart-bar {
+  background: linear-gradient(180deg, var(--p2), var(--accent));
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+  transition: height .3s;
+}
+.chart-bar.pending { background: linear-gradient(180deg, var(--surface3), var(--border)); }
+.chart-labels { display: flex; gap: 4px; margin-top: 6px; }
+.chart-label {
+  flex: 1; text-align: center;
+  font-size: .52rem; color: var(--dim);
+  overflow: hidden; white-space: nowrap;
+}
+
+.bar-row { display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: .76rem; }
+.bar-row .bar-name { min-width: 110px; display: flex; align-items: center; gap: 6px; }
+.bar-track { flex: 1; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--p2)); }
+.bar-value { font-family: 'Unbounded', sans-serif; font-weight: 700; min-width: 40px; text-align: right; }
+
+/* ── Топ найактивніших усередині картки події ── */
+.top-list {
+  margin-top: 11px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.top-title {
+  font-size: .58rem; color: var(--dim);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+.top-row {
+  display: flex; align-items: baseline; gap: 7px;
+  font-size: .72rem; padding: 3px 0;
+}
+.top-rank { width: 18px; flex: none; text-align: center; }
+.top-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-val { font-size: .64rem; color: var(--neutral); white-space: nowrap; }
+.top-val small { color: var(--dim); }
+.top-empty { font-size: .66rem; color: var(--dim); }
+
+.kv-list { display: flex; flex-direction: column; gap: 2px; }
+.kv-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .74rem; padding: 6px 10px;
+  background: var(--bg); border-radius: 6px;
+}
+.kv-row span:first-child { color: var(--neutral); }
+.kv-row b { font-family: 'Unbounded', sans-serif; font-weight: 700; }
+
+/* ══════════════════════════════════════════════════════════════
+   КОНВЕРТЕР
+════════════════════════════════════════════════════════════════ */
+.pix-layout { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+@media (min-width: 1000px) { .pix-layout { grid-template-columns: 340px 1fr; } }
+.pix-side { display: flex; flex-direction: column; gap: 12px; }
+.pix-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.dropzone {
+  border: 2px dashed var(--border-hi);
+  border-radius: var(--r-md);
+  padding: 26px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.dropzone:hover, .dropzone.over { border-color: var(--p2); background: rgba(0, 194, 168, .06); }
+.dz-icon { font-size: 2rem; display: block; margin-bottom: 8px; opacity: .7; }
+.dz-text { font-size: .78rem; color: var(--neutral); line-height: 1.5; }
+
+/* Три прев'ю поруч: оригінал → піксель-арт → те, що поїде в гру.
+   Найважливіше тут — бачити колірну пікселізацію й похідний силует
+   одночасно, інакше поріг доводиться підбирати наосліп. */
+.pix-previews {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 620px) { .pix-previews { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1180px) { .pix-previews { grid-template-columns: repeat(3, 1fr); } }
+.pix-fig { margin: 0; }
+.pix-fig figcaption {
+  font-size: .6rem; color: var(--dim);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 7px; text-align: center;
+}
+.pix-fig canvas {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--bg); image-rendering: pixelated;
+}
+
+.pix-field { margin-bottom: 13px; }
+.pix-field label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .72rem; color: var(--neutral); margin-bottom: 6px;
+}
+.pix-field label .val {
+  margin-left: auto;
+  font-family: 'Unbounded', sans-serif; font-size: .7rem; color: var(--white);
+}
+input[type="range"] {
+  width: 100%; height: 4px; -webkit-appearance: none; appearance: none;
+  background: var(--border); border-radius: 999px; outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--p2); cursor: pointer; border: 2px solid var(--bg);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--p2); cursor: pointer; border: 2px solid var(--bg);
+}
+.pix-check { display: flex; align-items: center; gap: 8px; font-size: .74rem; color: var(--neutral); }
+
+/* Розміри сітки блоків — головний лічильник конвертера, тому виглядає
+   як показник приладу, а не як підпис. */
+.pix-readout {
+  margin: -6px 0 13px;
+  padding: 7px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: 'Unbounded', sans-serif;
+  font-size: .68rem; color: var(--p2);
+}
+.pix-note {
+  margin: -5px 0 13px;
+  font-size: .66rem; color: var(--dim); line-height: 1.5;
+}
+/* Від'ємний верхній відступ у .pix-note потрібен, щоб пояснення підтягувалось
+   під підпис поля. Після чекбокса підпису немає, і той самий відступ натомість
+   наїжджає на сам чекбокс — тому тут його скасовуємо. */
+.pix-check + .pix-note { margin-top: 7px; }
+.pix-link {
+  background: none; border: none; padding: 0;
+  font: inherit; color: var(--p2); cursor: pointer;
+  text-decoration: underline dotted;
+}
+.pix-sep {
+  margin: 16px 0 11px; padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: .58rem; color: var(--dim);
+  text-transform: uppercase; letter-spacing: .1em;
+}
+
+.pix-palette { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.pix-swatch {
+  width: 24px; height: 24px; border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.pix-warn {
+  margin-top: 12px; padding: 11px 13px;
+  border-radius: var(--r-sm); font-size: .74rem; line-height: 1.5;
+}
+.pix-warn.bad {
+  background: rgba(255, 77, 77, .1);
+  border: 1px solid rgba(255, 77, 77, .32);
+  color: #ffb3b3;
+}
+.pix-warn.ok {
+  background: rgba(52, 211, 153, .1);
+  border: 1px solid rgba(52, 211, 153, .32);
+  color: #b6f5da;
+}
+.pix-warn.warn {
+  background: rgba(251, 146, 60, .1);
+  border: 1px solid rgba(251, 146, 60, .32);
+  color: #ffd0a8;
+}
+
+.pub-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: .76rem; margin-bottom: 5px;
+}
+.pub-row .pub-when { font-size: .62rem; color: var(--dim); }
+.pub-row .pub-name { flex: 1; font-weight: 600; }

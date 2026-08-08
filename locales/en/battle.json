@@ -1,0 +1,104 @@
+{
+  "roll": "🎲 Roll",
+  "rollCooldown": "⏳ {{seconds}}s",
+  "noCanvas": "No timelapse data available",
+  "status": {
+    "active": "Active",
+    "finished": "Finished",
+    "cooldown": "Cooldown: {{seconds}}s",
+    "noClan": "You need a clan to use battle mode",
+    "loadError": "Failed to load",
+    "browserNoVideo": "This browser can't record canvas video — only PNG frame is available.",
+    "noExport": "Your browser can't record canvas video — save a frame instead.",
+    "noExportHint": "Try 'Frame only' or a different browser"
+  },
+  "toast": {
+    "completed": "Canvas complete!",
+    "completedBody": "Your clan reproduced the image perfectly!",
+    "videoSaved": "Video saved"
+  },
+  "snack": {
+    "painted": "{{name}} painted a rectangle"
+  },
+  "rolls": {
+    "title": "Rolls today",
+    "used": "Used today: {{count}}",
+    "bonus": "+{{count}} extra",
+    "resetsIn": "Refill in {{time}}, at midnight UTC",
+    "spent": "Refill at midnight UTC — in {{time}}",
+    "spentBody": "You've used today's rolls. The allowance comes back at midnight UTC — in {{time}}.",
+    "buttonSpent": "🎲 Until midnight UTC"
+  },
+  "stage": {
+    "one": "Main",
+    "two": "Second figure",
+    "oneHint": "clan points",
+    "twoHint": "personal RP",
+    "accuracy": "accuracy {{value}}",
+    "activeOne": "You are painting the clan's main canvas:",
+    "activeTwo": "You are painting the SECOND figure:",
+    "switched": "Active canvas: {{name}}",
+    "progressTitle": "Second figure",
+    "mine": "Your gain",
+    "gotoOne": "← Back to the main canvas",
+    "gotoTwo": "Go to the second figure →",
+    "noteTwo": "The second figure draws from the same daily roll allowance and adds nothing to the clan standings. It pays personal RP to whoever works on it."
+  },
+  "bonus": {
+    "lockedTitle": "Second figure",
+    "locked": "Unlocks once the clan brings the main image to {{threshold}} accuracy.",
+    "lockedProgress": "Now at {{accuracy}} of the required {{threshold}}",
+    "unlockedTitle": "Second figure unlocked",
+    "unlocked": "The clan passed the {{threshold}} threshold. Now pick an image.",
+    "chooseBtn": "Pick a figure",
+    "chooseTitle": "Pick the second figure",
+    "chooseIntro": "The choice is shared by the whole clan and cannot be changed. The second figure adds nothing to the standings — it pays personal RP to whoever paints it, and draws from the same daily roll allowance.",
+    "confirm": "Pick this one",
+    "cells": "{{count}} cells",
+    "chosenTitle": "Second figure picked",
+    "chosen": "{{name}} — you can paint it now",
+    "waitLeader": "The clan leader or an officer decides — waiting for them.",
+    "forbidden": "Only the clan leader or an officer can pick the second figure.",
+    "loadError": "Failed to load the options"
+  },
+  "contributors": {
+    "empty": "Nobody has painted yet — be the first!",
+    "strokes": "{{count}} strokes",
+    "strokesShort": "Strokes"
+  },
+  "standings": {
+    "accuracy": "acc.",
+    "purity": "pur.",
+    "activity": "act.",
+    "efficiency": "eff.",
+    "speed": "spd."
+  },
+  "timelapse": {
+    "play": "▶ Play",
+    "pause": "⏸ Pause",
+    "seconds": "{{count}} s",
+    "durationTitle": "Duration — shared by playback and the exported file",
+    "clipTime": "{{now}} / {{total}} s",
+    "stageOne": "Main",
+    "stageTwo": "Second figure",
+    "stageMissing": "No timelapse for the second figure yet"
+  },
+  "export": {
+    "recordBusy": "⏺ Recording…",
+    "recordBtn": "🎬 Save video",
+    "frameBtn": "🖼 Frame only (PNG)",
+    "hint": "Vertical 9:16 frame (1080×1920) — made for Reels and Stories. Titles and finale fit inside the chosen {{seconds}} s, so the file lasts exactly as long as the preview.",
+    "recordingStatus": "Recording {{seconds}}s in real time — keep this tab open.",
+    "preparingFrame": "Preparing frame…",
+    "done": "Done: {{name}} · {{size}} MB",
+    "doneFrame": "Done: {{name}}",
+    "failed": "Failed to record video",
+    "frameFailed": "Failed to save frame",
+    "phase": {
+      "intro": "Titles",
+      "build": "Building",
+      "outro": "Finale"
+    },
+    "phaseProgress": "{{phase}} — {{percent}}%"
+  }
+}

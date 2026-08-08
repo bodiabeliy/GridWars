@@ -1,0 +1,7 @@
+{
+  "accountRequired": "This action requires an account",
+  "internalError": "Internal server error",
+  "unknownPeriod": "Unknown period",
+  "notFound": "Not found",
+  "signInRequired": "Sign in required"
+}

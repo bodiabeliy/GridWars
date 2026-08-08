@@ -1,0 +1,10 @@
+{
+  "bronze": "Bronze",
+  "silver": "Silver",
+  "gold": "Gold",
+  "platinum": "Platinum",
+  "diamond": "Diamond",
+  "master": "Master",
+  "grandmaster": "Grandmaster",
+  "legend": "Legend"
+}
